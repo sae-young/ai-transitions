@@ -1,0 +1,25 @@
+# Python 3.10
+# Tested versions (exact pins for reproducibility).
+#
+# NOTE on PyTorch / PyG: install builds matching your CUDA toolkit first.
+# We tested with CUDA 12.1. Example:
+#   pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu121
+#   pip install torch-geometric==2.6.1
+# Stage 1 training uses torch_geometric NeighborLoader, which needs a neighbor-sampling backend (pyg-lib OR torch-sparse).
+# Install from the PyG wheel index matching your torch+CUDA build:
+#   pip install pyg-lib torch-sparse -f https://data.pyg.org/whl/torch-2.4.1+cu121.html
+# then `pip install -r requirements.txt` for the rest.
+#
+# Stage 2 only (estimate / descriptive stats) does not need the sampling backend.
+
+torch==2.4.1
+torch-geometric==2.6.1
+numpy==2.0.1
+pandas==2.2.3
+scipy==1.15.1
+scikit-learn==1.6.1
+statsmodels==0.14.6
+matplotlib==3.10.0
+duckdb==1.4.4
+tqdm==4.66.5
+psutil==6.1.1
